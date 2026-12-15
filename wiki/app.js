@@ -254,7 +254,7 @@ const artworkObserver = new IntersectionObserver(entries => {
     const file = target.dataset.artwork;
     const pack = wikiArtwork[file];
     if (!loadedArtwork.has(pack)) {
-      loadedArtwork.set(pack,fetch('wiki/' + pack).then(response => {
+      loadedArtwork.set(pack,fetch('wiki/' + pack + '?v=' + (typeof wikiArtworkVersion === 'string' ? wikiArtworkVersion : '0')).then(response => {
         if (!response.ok) throw Error('Artwork unavailable');
         return response.json();
       }).catch(error => {
