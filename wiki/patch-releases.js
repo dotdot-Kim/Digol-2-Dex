@@ -232,6 +232,22 @@ const patchReleases = [
         ]
       }
     }
+  },
+  {
+    "version": "0.9.8",
+    "releasedAt": "2026-12-15",
+    "files": {
+      "classic": {
+        "outputCrc32": "950AAD3C",
+        "updates": [
+          {
+            "from": "0.9.7",
+            "inputCrc32": "2594134A",
+            "file": "patches/0.9.8/classic-950AAD3C-from-0.9.7-2594134A.xdelta"
+          }
+        ]
+      }
+    }
   }
 ];
 
