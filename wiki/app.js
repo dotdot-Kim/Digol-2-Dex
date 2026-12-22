@@ -55,6 +55,11 @@ for (const [id,{evolutions,...fields}] of Object.entries(speciesRefresh.species)
   if (evolutions) game.all[id].evolutions = evolutions;
 }
 pokemonData.SPECIES_MEGA_TYPHLOSION = ['other','스컬블레이몬',157];
+// Latest ability names, texts and changed list for the ability dex (wiki/abilityRefresh.js).
+Object.assign(dictionary.abilities,abilityRefresh.names);
+Object.assign(abilityEntries,abilityRefresh.entries);
+for (const id of abilityRefresh.changed) changedAbilities.add(id);
+Object.assign(abilityMoveGroups,abilityRefresh.moveGroups);
 // Values approved in the release tool's ROM review (wiki/romDiffOverrides.js) win over every
 // data file above. Fields are "name" or "name.index" for array values such as base_stats.1.
 if (typeof romDiffOverrides !== 'undefined') {
@@ -611,9 +616,13 @@ function speciesGameDetails(id) {
     + disclosure('서식지',habitatContent) + disclosure('배우는 기술',learnsetContent) + '</section>';
 }
 const abilityHolders = new Map();
+// The ability dex shows the coming patch's abilities until a release newer than baseVersion is published.
+const upcomingPublished = patchReleases.some(release => !release.hidden
+  && release.version.localeCompare(abilityRefresh.baseVersion,undefined,{numeric:true}) > 0);
+const upcomingAbilities = upcomingPublished ? {} : abilityRefresh.species;
 for (const [id,{personal_data}] of Object.entries(game.all)) {
   if (hiddenCards.has(id) || !(digimonIds.has(id) || pokemonData[id])) continue;
-  for (const ability of new Set(personal_data.abilities)) {
+  for (const ability of new Set(upcomingAbilities[id] || personal_data.abilities)) {
     if (!abilityHolders.has(ability)) abilityHolders.set(ability,[]);
     abilityHolders.get(ability).push(id);
   }
